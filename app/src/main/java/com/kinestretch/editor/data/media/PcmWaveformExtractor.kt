@@ -63,10 +63,9 @@ object PcmWaveformExtractor {
                 start()
             }
 
-            val peaksList = ArrayList<Float>(
-                ((durationUs / 1_000L) / bucketDurationMs).toInt().coerceAtLeast(256)
-            )
-            val rmsList = ArrayList<Float>(peaksList.capacity())
+            val initialCapacity = ((durationUs / 1_000L) / bucketDurationMs).toInt().coerceAtLeast(256)
+val peaksList = ArrayList<Float>(initialCapacity)
+val rmsList = ArrayList<Float>(initialCapacity)
 
             var framesPerBucket = ((sampleRate.toLong() * bucketDurationMs) / 1_000L).toInt().coerceAtLeast(1)
             var currentBucketPeak = 0f
